@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineTrack — Premium Movie &amp; Series Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <meta name="description" content="A premium movie and series tracking application">
+</head>
+<body>
+  <!-- ═══════════════════════════════════════════════════════
+       LOADING SCREEN — Shown while app initializes
+       ═══════════════════════════════════════════════════════ -->
+  <div id="loadingScreen" class="loading-screen" aria-label="Loading application">
+    <div class="loading-content">
+      <div class="loading-logo">
+        <span class="loading-icon">▶</span>
+        <span class="loading-title">CineTrack</span>
+      </div>
+      <div class="loading-bar-track">
+        <div class="loading-bar-fill" id="loadingBar"></div>
+      </div>
+      <p class="loading-text" id="loadingText">Initializing...</p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       CONFETTI CANVAS — Overlaid for celebration effects
+       ═══════════════════════════════════════════════════════ -->
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- ═══════════════════════════════════════════════════════
+       PARTICLE CANVAS — Ambient floating particles
+       ═══════════════════════════════════════════════════════ -->
+  <canvas id="particleCanvas" class="particle-canvas" aria-hidden="true"></canvas>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SCROLL PROGRESS BAR
+       ═══════════════════════════════════════════════════════ -->
+  <div id="scrollProgress" class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress-fill"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       TOAST CONTAINER — For notification popups
+       ═══════════════════════════════════════════════════════ -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       ACHIEVEMENT POPUP — Modal for unlocked achievements
+       ═══════════════════════════════════════════════════════ -->
+  <div id="achievementPopup" class="modal-overlay achievement-overlay hidden" role="dialog" aria-label="Achievement Unlocked">
+    <div class="achievement-popup">
+      <div class="achievement-glow"></div>
+      <div class="achievement-icon" id="achievementIcon">🏆</div>
+      <h2 class="achievement-title" id="achievementTitle">Achievement Unlocked!</h2>
+      <p class="achievement-desc" id="achievementDesc"></p>
+      <button class="btn btn-gold achievement-close" id="achievementClose">Awesome!</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       MAIN APP SHELL
+       ═══════════════════════════════════════════════════════ -->
+  <div id="app" class="app-container">
+
+    <!-- ═══════════════════════════════════════════════════
+         SIDEBAR — Primary navigation
+         ═══════════════════════════════════════════════════ -->
+    <aside id="sidebar" class="sidebar" role="navigation" aria-label="Main navigation">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <span class="logo-icon">▶</span>
+          <span class="logo-text">CineTrack</span>
+        </div>
+        <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">☰</button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <ul class="nav-list" id="navList">
+          <li><a href="#" class="nav-item active" data-page="dashboard" tabindex="0">
+            <span class="nav-icon">📊</span><span class="nav-label">Dashboard</span>
+          </a></li>
+          <li><a href="#" class="nav-item" data-page="collections" tabindex="0">
+            <span class="nav-icon">🎬</span><span class="nav-label">Collections</span>
+          </a></li>
+          <li><a href="#" class="nav-item" data-page="storylines" tabindex="0">
+            <span class="nav-icon">📖</span><span class="nav-label">Storylines</span>
+          </a></li>
+          <li><a href="#" class="nav-item" data-page="characters" tabindex="0">
+            <span class="nav-icon">👤</span><span class="nav-label">Characters</span>
+          </a></li>
+          <li><a href="#" class="nav-item" data-page="statistics" tabindex="0">
+            <span class="nav-icon">📈</span><span class="nav-label">Statistics</span>
+          </a></li>
+          <li><a href="#" class="nav-item" data-page="achievements" tabindex="0">
+            <span class="nav-icon">🏆</span><span class="nav-label">Achievements</span>
+          </a></li>
+          <li><a href="#" class="nav-item" data-page="calendar" tabindex="0">
+            <span class="nav-icon">📅</span><span class="nav-label">Calendar</span>
+          </a></li>
+          <li><a href="#" class="nav-item" data-page="import" tabindex="0">
+            <span class="nav-icon">📥</span><span class="nav-label">Import</span>
+          </a></li>
+          <li><a href="#" class="nav-item" data-page="export" tabindex="0">
+            <span class="nav-icon">📤</span><span class="nav-label">Export</span>
+          </a></li>
+          <li><a href="#" class="nav-item" data-page="settings" tabindex="0">
+            <span class="nav-icon">⚙️</span><span class="nav-label">Settings</span>
+          </a></li>
+          <li><a href="#" class="nav-item" data-page="about" tabindex="0">
+            <span class="nav-icon">ℹ️</span><span class="nav-label">About</span>
+          </a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-collapse-label" id="sidebarCollapseLabel">Collapse</div>
+      </div>
+    </aside>
+
+    <!-- ═══════════════════════════════════════════════════
+         MAIN CONTENT AREA
+         ═══════════════════════════════════════════════════ -->
+    <main id="mainContent" class="main-content" role="main">
+
+      <!-- ─── TOP BAR ─── -->
+      <header class="topbar">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+        <div class="search-container">
+          <span class="search-icon">🔍</span>
+          <input type="search" id="searchInput" class="search-input" placeholder="Search movies, series, phases..." aria-label="Search" autocomplete="off">
+          <button class="search-clear hidden" id="searchClear" aria-label="Clear search">✕</button>
+          <div class="search-dropdown hidden" id="searchDropdown">
+            <div class="search-dropdown-section" id="searchResults"></div>
+            <div class="search-dropdown-section" id="searchHistory"></div>
+            <div class="search-dropdown-footer">
+              <span><kbd>↑↓</kbd> Navigate</span>
+              <span><kbd>↵</kbd> Open</span>
+              <span><kbd>Esc</kbd> Close</span>
+            </div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="topbar-btn" id="randomMovieBtn" title="Random Movie" aria-label="Pick a random movie">🎲</button>
+          <button class="topbar-btn" id="fullscreenBtn" title="Fullscreen" aria-label="Toggle fullscreen">⛶</button>
+        </div>
+      </header>
+
+      <!-- ─── PAGE: DASHBOARD ─── -->
+      <section id="page-dashboard" class="page active" aria-label="Dashboard">
+        <!-- Hero Section -->
+        <div class="hero-section">
+          <div class="hero-bg-gradient"></div>
+          <div class="hero-content">
+            <h1 class="hero-title" id="heroTitle">Marvel Cinematic Universe</h1>
+            <p class="hero-subtitle" id="heroSubtitle">Complete your journey through the MCU</p>
+            <div class="hero-stats">
+              <div class="hero-stat-ring">
+                <svg class="progress-ring" viewBox="0 0 120 120" aria-label="Completion progress">
+                  <circle class="progress-ring-bg" cx="60" cy="60" r="52"></circle>
+                  <circle class="progress-ring-fill" id="progressRing" cx="60" cy="60" r="52"></circle>
+                </svg>
+                <div class="progress-ring-text">
+                  <span class="progress-percent" id="progressPercent">0%</span>
+                  <span class="progress-label">Complete</span>
+                </div>
+              </div>
+              <div class="hero-stat-cards">
+                <div class="stat-card">
+                  <span class="stat-value" id="statWatched">0</span>
+                  <span class="stat-label">Watched</span>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-value" id="statRemaining">0</span>
+                  <span class="stat-label">Remaining</span>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-value" id="statHoursWatched">0h</span>
+                  <span class="stat-label">Hours Watched</span>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-value" id="statHoursRemaining">0h</span>
+                  <span class="stat-label">Hours Left</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Today's Goal & Streak -->
+        <div class="dashboard-row">
+          <div class="dashboard-card streak-card">
+            <div class="card-header">
+              <h3>🔥 Watch Streak</h3>
+            </div>
+            <div class="card-body">
+              <div class="streak-display">
+                <span class="streak-number" id="streakDays">0</span>
+                <span class="streak-label">Days</span>
+              </div>
+            </div>
+          </div>
+          <div class="dashboard-card goal-card">
+            <div class="card-header">
+              <h3>🎯 Today's Goal</h3>
+            </div>
+            <div class="card-body">
+              <div class="goal-progress">
+                <div class="goal-bar-track">
+                  <div class="goal-bar-fill" id="goalBar"></div>
+                </div>
+                <span class="goal-text" id="goalText">0 / 1 movies today</span>
+              </div>
+            </div>
+          </div>
+          <div class="dashboard-card countdown-card">
+            <div class="card-header">
+              <h3>⏳ Completion Countdown</h3>
+            </div>
+            <div class="card-body">
+              <span class="countdown-value" id="countdownValue">0</span>
+              <span class="countdown-label">movies to go!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Continue Watching -->
+        <div class="section-block">
+          <div class="section-header">
+            <h2>▶ Continue Watching</h2>
+          </div>
+          <div class="horizontal-scroll" id="continueWatching">
+            <div class="empty-state-mini">Start watching to see your progress here.</div>
+          </div>
+        </div>
+
+        <!-- Recently Watched -->
+        <div class="section-block">
+          <div class="section-header">
+            <h2>🕐 Recently Watched</h2>
+          </div>
+          <div class="horizontal-scroll" id="recentlyWatched">
+            <div class="empty-state-mini">No recently watched items.</div>
+          </div>
+        </div>
+
+        <!-- Next Up Recommendation -->
+        <div class="section-block">
+          <div class="section-header">
+            <h2>💡 Up Next</h2>
+          </div>
+          <div id="upNext" class="up-next-card">
+            <div class="empty-state-mini">Watch some movies to get recommendations!</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── PAGE: COLLECTIONS ─── -->
+      <section id="page-collections" class="page" aria-label="Collections">
+        <div class="page-header">
+          <h1>Collections</h1>
+          <button class="btn btn-gold" id="addCollectionBtn">+ New Collection</button>
+        </div>
+        <div class="collection-toolbar">
+          <div class="filter-group" id="filterGroup">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="watched">Watched</button>
+            <button class="filter-btn" data-filter="unwatched">Unwatched</button>
+            <button class="filter-btn" data-filter="favorites">★ Favorites</button>
+            <button class="filter-btn" data-filter="movie">Movies</button>
+            <button class="filter-btn" data-filter="series">Series</button>
+          </div>
+          <div class="sort-group">
+            <select id="sortSelect" class="sort-select" aria-label="Sort by">
+              <option value="timelineOrder">Timeline Order</option>
+              <option value="releaseOrder">Release Order</option>
+              <option value="title">A → Z</option>
+              <option value="year">Year</option>
+              <option value="runtime">Runtime</option>
+            </select>
+            <select id="phaseFilter" class="sort-select" aria-label="Filter by phase">
+              <option value="all">All Phases</option>
+              <option value="1">Phase 1</option>
+              <option value="2">Phase 2</option>
+              <option value="3">Phase 3</option>
+              <option value="4">Phase 4</option>
+              <option value="5">Phase 5</option>
+              <option value="6">Phase 6</option>
+            </select>
+          </div>
+        </div>
+        <div class="collection-tabs" id="collectionTabs"></div>
+        <div class="movies-grid" id="moviesGrid">
+          <div class="empty-state" id="emptyState">
+            <div class="empty-icon">🎬</div>
+            <h3>No movies yet</h3>
+            <p>Add a collection or import data to get started.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── PAGE: STORYLINES ─── -->
+      <section id="page-storylines" class="page" aria-label="Storylines">
+        <!-- Grid View -->
+        <div id="storylinesView">
+          <div class="page-header">
+            <h1>Storylines</h1>
+          </div>
+          <div class="storylines-grid" id="storylinesGrid"></div>
+        </div>
+        <!-- Detail View -->
+        <div id="storylineDetailView" class="hidden">
+          <div class="page-header">
+            <button class="btn btn-ghost storyline-back-btn" id="storylineBackBtn">◀ Back</button>
+            <h1 id="storylineDetailTitle"></h1>
+          </div>
+          <div class="storyline-detail" id="storylineDetailContent"></div>
+        </div>
+      </section>
+
+      <!-- ─── PAGE: CHARACTERS ─── -->
+      <section id="page-characters" class="page" aria-label="Characters">
+        <div class="page-header"><h1>Characters</h1></div>
+        <div class="characters-grid" id="charactersGrid"></div>
+      </section>
+
+      <!-- ─── PAGE: STATISTICS ─── -->
+      <section id="page-statistics" class="page" aria-label="Statistics">
+        <div class="page-header"><h1>Statistics</h1></div>
+        <div class="stats-grid" id="statsGrid">
+          <div class="stat-detail-card"><div class="sd-icon">🎬</div><div class="sd-value" id="sdTotal">0</div><div class="sd-label">Total Items</div></div>
+          <div class="stat-detail-card"><div class="sd-icon">✅</div><div class="sd-value" id="sdCompleted">0</div><div class="sd-label">Completed</div></div>
+          <div class="stat-detail-card"><div class="sd-icon">📋</div><div class="sd-value" id="sdRemaining2">0</div><div class="sd-label">Remaining</div></div>
+          <div class="stat-detail-card"><div class="sd-icon">📊</div><div class="sd-value" id="sdPercent">0%</div><div class="sd-label">Completion %</div></div>
+          <div class="stat-detail-card"><div class="sd-icon">⏱️</div><div class="sd-value" id="sdHoursW">0h</div><div class="sd-label">Hours Watched</div></div>
+          <div class="stat-detail-card"><div class="sd-icon">⏳</div><div class="sd-value" id="sdHoursR">0h</div><div class="sd-label">Hours Remaining</div></div>
+          <div class="stat-detail-card"><div class="sd-icon">❤️</div><div class="sd-value" id="sdFavs">0</div><div class="sd-label">Favorites</div></div>
+          <div class="stat-detail-card"><div class="sd-icon">⭐</div><div class="sd-value" id="sdAvgRating">0</div><div class="sd-label">Avg Rating</div></div>
+          <div class="stat-detail-card"><div class="sd-icon">📈</div><div class="sd-value" id="sdLongest">—</div><div class="sd-label">Longest</div></div>
+          <div class="stat-detail-card"><div class="sd-icon">📉</div><div class="sd-value" id="sdShortest">—</div><div class="sd-label">Shortest</div></div>
+          <div class="stat-detail-card"><div class="sd-icon">🔥</div><div class="sd-value" id="sdStreak">0</div><div class="sd-label">Current Streak</div></div>
+        </div>
+        <!-- Canvas chart area -->
+        <div class="chart-section">
+          <h2>Monthly Progress</h2>
+          <div class="chart-container">
+            <canvas id="monthlyChart" width="800" height="300" aria-label="Monthly progress chart"></canvas>
+          </div>
+        </div>
+        <div class="chart-section">
+          <h2>Completion by Phase</h2>
+          <div class="chart-container">
+            <canvas id="phaseChart" width="800" height="300" aria-label="Phase completion chart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── PAGE: ACHIEVEMENTS ─── -->
+      <section id="page-achievements" class="page" aria-label="Achievements">
+        <div class="page-header"><h1>Achievements</h1></div>
+        <div class="achievements-grid" id="achievementsGrid"></div>
+      </section>
+
+      <!-- ─── PAGE: CALENDAR ─── -->
+      <section id="page-calendar" class="page" aria-label="Calendar">
+        <div class="page-header">
+          <h1>Calendar</h1>
+          <div class="calendar-nav">
+            <button class="btn btn-ghost" id="calPrev">◀</button>
+            <span class="calendar-month" id="calMonthLabel">July 2026</span>
+            <button class="btn btn-ghost" id="calNext">▶</button>
+          </div>
+        </div>
+        <div class="calendar-grid" id="calendarGrid"></div>
+      </section>
+
+      <!-- ─── PAGE: IMPORT ─── -->
+      <section id="page-import" class="page" aria-label="Import">
+        <div class="page-header"><h1>Import Data</h1></div>
+        <div class="import-zone" id="importZone">
+          <div class="import-drop-area" id="importDropArea" role="button" tabindex="0" aria-label="Drop files here or click to browse">
+            <div class="import-icon">📂</div>
+            <h3>Drag &amp; Drop your file here</h3>
+            <p>Supports JSON, CSV, TXT</p>
+            <button class="btn btn-gold" id="importBrowseBtn">Browse Files</button>
+            <input type="file" id="importFileInput" accept=".json,.csv,.txt" hidden>
+          </div>
+          <div class="import-preview hidden" id="importPreview">
+            <h3>Preview</h3>
+            <div class="import-preview-content" id="importPreviewContent"></div>
+            <div class="import-actions">
+              <button class="btn btn-gold" id="importConfirmBtn">Import</button>
+              <button class="btn btn-ghost" id="importCancelBtn">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── PAGE: EXPORT ─── -->
+      <section id="page-export" class="page" aria-label="Export">
+        <div class="page-header"><h1>Export Data</h1></div>
+        <div class="export-options">
+          <button class="export-card" id="exportJsonBtn">
+            <div class="export-icon">{ }</div>
+            <h3>Export as JSON</h3>
+            <p>Full data with all notes and settings</p>
+          </button>
+          <button class="export-card" id="exportCsvBtn">
+            <div class="export-icon">📊</div>
+            <h3>Export as CSV</h3>
+            <p>Spreadsheet-compatible format</p>
+          </button>
+        </div>
+      </section>
+
+      <!-- ─── PAGE: SETTINGS ─── -->
+      <section id="page-settings" class="page" aria-label="Settings">
+        <div class="page-header"><h1>Settings</h1></div>
+        <div class="settings-list">
+          <div class="setting-row">
+            <div class="setting-info"><h3>Dark Mode</h3><p>Toggle dark and light theme</p></div>
+            <label class="toggle-switch" aria-label="Toggle dark mode">
+              <input type="checkbox" id="settingDarkMode" checked><span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info"><h3>Accent Color</h3><p>Choose your accent color</p></div>
+            <div class="accent-picker" id="accentPicker">
+              <button class="accent-dot active" data-color="#FFD54A" style="background:#FFD54A" aria-label="Gold"></button>
+              <button class="accent-dot" data-color="#E62429" style="background:#E62429" aria-label="Red"></button>
+              <button class="accent-dot" data-color="#00B4D8" style="background:#00B4D8" aria-label="Blue"></button>
+              <button class="accent-dot" data-color="#06D6A0" style="background:#06D6A0" aria-label="Green"></button>
+              <button class="accent-dot" data-color="#BB86FC" style="background:#BB86FC" aria-label="Purple"></button>
+              <button class="accent-dot" data-color="#FF6B6B" style="background:#FF6B6B" aria-label="Pink"></button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info"><h3>Animations</h3><p>Enable or disable animations</p></div>
+            <label class="toggle-switch" aria-label="Toggle animations">
+              <input type="checkbox" id="settingAnimations" checked><span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info"><h3>Reset All Progress</h3><p>Clear all watch data, ratings, and notes</p></div>
+            <button class="btn btn-danger" id="resetProgressBtn">Reset</button>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info"><h3>Keyboard Shortcuts</h3><p>View available shortcuts</p></div>
+            <button class="btn btn-ghost" id="showShortcutsBtn">View</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── PAGE: ABOUT ─── -->
+      <section id="page-about" class="page" aria-label="About">
+        <div class="page-header"><h1>About CineTrack</h1></div>
+        <div class="about-content">
+          <div class="about-logo">
+            <span class="about-logo-icon">▶</span>
+            <h2>CineTrack</h2>
+            <p class="about-version">v1.0 — Premium Movie &amp; Series Tracker</p>
+          </div>
+          <div class="about-description collapsible-card">
+            <div class="collapsible-header" role="button" tabindex="0" aria-expanded="true">
+              <h3>About This App</h3>
+              <span class="collapsible-icon">▾</span>
+            </div>
+            <div class="collapsible-body">
+              <p>CineTrack is a premium movie and series tracking application designed for the Marvel Cinematic Universe. Track your viewing progress across all MCU phases, manage collections, explore storylines, and visualize your journey through detailed statistics.</p>
+            </div>
+          </div>
+          <div class="about-description collapsible-card">
+            <div class="collapsible-header" role="button" tabindex="0" aria-expanded="true">
+              <h3>Features</h3>
+              <span class="collapsible-icon">▾</span>
+            </div>
+            <div class="collapsible-body">
+              <ul class="about-features">
+                <li>Track 55+ MCU movies and series</li>
+                <li>Organize custom collections</li>
+                <li>Explore 18 narrative storylines</li>
+                <li>Detailed viewing statistics &amp; charts</li>
+                <li>Achievement system</li>
+                <li>Calendar tracking</li>
+                <li>Import/Export data</li>
+                <li>Dark &amp; Light themes with accent colors</li>
+              </ul>
+            </div>
+          </div>
+          <div class="about-description collapsible-card">
+            <div class="collapsible-header" role="button" tabindex="0" aria-expanded="true">
+              <h3>Upcoming Features</h3>
+              <span class="collapsible-icon">▾</span>
+            </div>
+            <div class="collapsible-body">
+              <ul class="about-features">
+                <li>Non-MCU collection support</li>
+                <li>Social sharing &amp; watch parties</li>
+                <li>Advanced recommendation engine</li>
+                <li>Custom tag system</li>
+                <li>Multi-device sync</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── PAGE: MORE (Mobile Navigation Hub) ─── -->
+      <section id="page-more" class="page" aria-label="More">
+        <div class="page-header"><h1>More</h1></div>
+        <div class="more-grid" id="moreGrid">
+          <a href="#" class="more-item" data-page="characters">
+            <span class="more-icon">👤</span>
+            <span class="more-label">Characters</span>
+            <span class="more-desc">Browse MCU characters</span>
+          </a>
+          <a href="#" class="more-item" data-page="collections">
+            <span class="more-icon">🎬</span>
+            <span class="more-label">Collections</span>
+            <span class="more-desc">Manage your movie grid</span>
+          </a>
+          <a href="#" class="more-item" data-page="statistics">
+            <span class="more-icon">📈</span>
+            <span class="more-label">Statistics</span>
+            <span class="more-desc">Charts &amp; insights</span>
+          </a>
+          <a href="#" class="more-item" data-page="achievements">
+            <span class="more-icon">🏆</span>
+            <span class="more-label">Achievements</span>
+            <span class="more-desc">Your milestones</span>
+          </a>
+          <a href="#" class="more-item" data-page="calendar">
+            <span class="more-icon">📅</span>
+            <span class="more-label">Calendar</span>
+            <span class="more-desc">Watch history</span>
+          </a>
+          <a href="#" class="more-item" data-page="import">
+            <span class="more-icon">📥</span>
+            <span class="more-label">Import</span>
+            <span class="more-desc">Load data files</span>
+          </a>
+          <a href="#" class="more-item" data-page="export">
+            <span class="more-icon">📤</span>
+            <span class="more-label">Export</span>
+            <span class="more-desc">Save your data</span>
+          </a>
+          <a href="#" class="more-item" data-page="settings">
+            <span class="more-icon">⚙️</span>
+            <span class="more-label">Settings</span>
+            <span class="more-desc">Preferences &amp; theme</span>
+          </a>
+          <a href="#" class="more-item" data-page="about">
+            <span class="more-icon">ℹ️</span>
+            <span class="more-label">About</span>
+            <span class="more-desc">App info &amp; credits</span>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       MOVIE DETAIL MODAL
+       ═══════════════════════════════════════════════════════ -->
+  <div id="movieModal" class="modal-overlay hidden" role="dialog" aria-label="Movie details">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+      <div class="modal-body" id="modalBody">
+        <div class="modal-poster" id="modalPoster"></div>
+        <div class="modal-info">
+          <div class="modal-badge" id="modalBadge">MOVIE</div>
+          <h2 class="modal-title" id="modalTitle"></h2>
+          <div class="modal-meta">
+            <span id="modalYear"></span>
+            <span id="modalRuntime"></span>
+            <span id="modalPhase"></span>
+          </div>
+          <div class="modal-rating" id="modalRating">
+            <span class="rating-label">Your Rating:</span>
+            <div class="star-rating" id="modalStars"></div>
+          </div>
+          <div class="modal-checkbox-row">
+            <label class="custom-checkbox">
+              <input type="checkbox" id="modalWatched"><span class="checkmark"></span> Mark as Watched
+            </label>
+            <button class="btn-icon fav-btn" id="modalFavBtn" aria-label="Toggle favorite">♡</button>
+          </div>
+          <div class="modal-notes">
+            <label for="modalNotesInput">Personal Notes</label>
+            <textarea id="modalNotesInput" rows="4" placeholder="Write your thoughts..."></textarea>
+          </div>
+          <div class="modal-watch-date">
+            <label for="modalWatchDate">Watch Date</label>
+            <input type="date" id="modalWatchDate">
+          </div>
+          <div class="modal-actions">
+            <button class="btn btn-gold" id="modalSaveBtn">Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       NEW COLLECTION MODAL
+       ═══════════════════════════════════════════════════════ -->
+  <div id="collectionModal" class="modal-overlay hidden" role="dialog" aria-label="New collection">
+    <div class="modal-content modal-sm">
+      <button class="modal-close" id="collectionModalClose" aria-label="Close">✕</button>
+      <h2>New Collection</h2>
+      <div class="form-group">
+        <label for="collectionNameInput">Collection Name</label>
+        <input type="text" id="collectionNameInput" placeholder="e.g. DC Universe">
+      </div>
+      <div class="form-group">
+        <label for="collectionDescInput">Description</label>
+        <input type="text" id="collectionDescInput" placeholder="Optional description">
+      </div>
+      <button class="btn btn-gold" id="collectionCreateBtn">Create</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       KEYBOARD SHORTCUTS MODAL
+       ═══════════════════════════════════════════════════════ -->
+  <div id="shortcutsModal" class="modal-overlay hidden" role="dialog" aria-label="Keyboard shortcuts">
+    <div class="modal-content modal-sm">
+      <button class="modal-close" id="shortcutsModalClose" aria-label="Close">✕</button>
+      <h2>Keyboard Shortcuts</h2>
+      <div class="shortcuts-list">
+        <div class="shortcut-row"><kbd>/</kbd><span>Focus Search</span></div>
+        <div class="shortcut-row"><kbd>D</kbd><span>Dashboard</span></div>
+        <div class="shortcut-row"><kbd>C</kbd><span>Collections</span></div>
+        <div class="shortcut-row"><kbd>T</kbd><span>Storylines</span></div>
+        <div class="shortcut-row"><kbd>S</kbd><span>Statistics</span></div>
+        <div class="shortcut-row"><kbd>H</kbd><span>Characters</span></div>
+        <div class="shortcut-row"><kbd>A</kbd><span>Achievements</span></div>
+        <div class="shortcut-row"><kbd>I</kbd><span>About</span></div>
+        <div class="shortcut-row"><kbd>Esc</kbd><span>Close Modal</span></div>
+        <div class="shortcut-row"><kbd>F</kbd><span>Fullscreen</span></div>
+        <div class="shortcut-row"><kbd>R</kbd><span>Random Movie</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       FULLSCREEN PREVIEW OVERLAY
+       ═══════════════════════════════════════════════════════ -->
+  <div id="fullscreenPreview" class="fullscreen-preview hidden" role="dialog" aria-label="Movie preview">
+    <div class="fullscreen-preview-bg" id="previewBg"></div>
+    <div class="fullscreen-preview-content">
+      <div class="fullscreen-preview-poster" id="previewPoster"></div>
+      <div class="fullscreen-preview-info">
+        <h2 id="previewTitle"></h2>
+        <p id="previewMeta"></p>
+        <div class="fullscreen-preview-actions">
+          <button class="btn btn-gold" id="previewOpenBtn">View Details</button>
+          <button class="btn btn-ghost" id="previewCloseBtn">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       BACK TO TOP BUTTON
+       ═══════════════════════════════════════════════════════ -->
+  <button id="backToTop" class="back-to-top hidden" aria-label="Back to top">↑</button>
+
+  <!-- ═══════════════════════════════════════════════════════
+       FAB — Quick Action
+       ═══════════════════════════════════════════════════════ -->
+  <button id="fabBtn" class="fab" aria-label="Quick actions">+</button>
+  <div id="fabMenu" class="fab-menu hidden">
+    <button class="fab-option" id="fabRandom" title="Random Movie">🎲</button>
+    <button class="fab-option" id="fabAddCollection" title="New Collection">📁</button>
+    <button class="fab-option" id="fabImport" title="Import Data">📥</button>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       MOBILE BOTTOM NAVIGATION BAR
+       ═══════════════════════════════════════════════════════ -->
+  <nav id="mobileBottomNav" class="mobile-bottom-nav" aria-label="Mobile navigation">
+    <a href="#" class="bottom-nav-item active" data-page="dashboard" tabindex="0" aria-label="Dashboard">
+      <span class="bottom-nav-icon">📊</span>
+      <span class="bottom-nav-label">Dashboard</span>
+    </a>
+    <a href="#" class="bottom-nav-item" data-page="storylines" tabindex="0" aria-label="Storylines">
+      <span class="bottom-nav-icon">📖</span>
+      <span class="bottom-nav-label">Storylines</span>
+    </a>
+    <a href="#" class="bottom-nav-item" data-page="storylines" data-hint="timeline" tabindex="0" aria-label="Timeline">
+      <span class="bottom-nav-icon">🕐</span>
+      <span class="bottom-nav-label">Timeline</span>
+    </a>
+    <a href="#" class="bottom-nav-item" data-page="more" tabindex="0" aria-label="More options">
+      <span class="bottom-nav-icon">☰</span>
+      <span class="bottom-nav-label">More</span>
+    </a>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SCRIPTS — Single modular JS file
+       ═══════════════════════════════════════════════════════ -->
+  <script src="script.js"></script>
+</body>
+</html>

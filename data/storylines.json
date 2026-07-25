@@ -1,0 +1,256 @@
+{
+  "storylines": [
+    {
+      "id": "multiverse-saga",
+      "title": "Multiverse Saga",
+      "icon": "🌀",
+      "summary": "The multiverse unravels as variants, timelines, and alternate realities collide. Heroes across dimensions must confront threats that transcend a single universe.",
+      "characters": ["Loki", "Doctor Strange", "Spider-Man", "America Chavez", "He Who Remains"],
+      "villain": "Kang the Conqueror",
+      "relatedStorylines": ["loki", "kang", "doctor-strange", "spider-man", "fantastic-four"],
+      "items": [
+        {"id": 103, "spoilers": "Loki is arrested by the TVA for timeline crimes and discovers the fragile nature of the Sacred Timeline."},
+        {"id": 21, "spoilers": "Peter Parker's identity is exposed, leading him to seek help from Doctor Strange with spell that fractures the multiverse."},
+        {"id": 26, "spoilers": "America Chavez's powers draw threats from across the multiverse, and Wanda seeks the Book of the Damned."},
+        {"id": 104, "spoilers": "Alternate timelines show how single moments can reshape entire realities across the multiverse."},
+        {"id": 29, "spoilers": "Kang the Conqueror is revealed as a multiversal threat, and the Quantum Realm holds his imprisoned variant."},
+        {"id": 111, "spoilers": "Loki and the TVA work to prevent a multiversal war caused by Kang's many variants."},
+        {"id": 32, "spoilers": "Wolverine and Deadpool traverse the Void at the end of time to stop a threat to the multiverse."},
+        {"id": 35, "spoilers": "The Fantastic Four's origin unfolds in an alternate reality before their journey to the main MCU timeline."}
+      ]
+    },
+    {
+      "id": "loki",
+      "title": "Loki",
+      "icon": "🟢",
+      "summary": "Follow the God of Mischief's journey from Asgardian villain to reluctant TVA agent, as he discovers what it truly means to be a hero.",
+      "characters": ["Loki", "Sylvie", "Mobius M. Mobius", "Ravonna Renslayer", "He Who Remains"],
+      "villain": "He Who Remains",
+      "relatedStorylines": ["tva", "kang", "multiverse-saga"],
+      "items": [
+        {"id": 7, "spoilers": "Loki steals the Tesseract during the Battle of New York and is captured by the Time Variance Authority."},
+        {"id": 8, "spoilers": "Loki works alongside Thor to stop Malekith, beginning his path toward redemption."},
+        {"id": 103, "spoilers": "Variant Lokis are pruned by the TVA. Loki meets Sylvie and they discover the truth behind the Sacred Timeline."},
+        {"id": 111, "spoilers": "Loki must navigate the multiverse and the remnants of the TVA to prevent a temporal catastrophe."}
+      ]
+    },
+    {
+      "id": "spider-man",
+      "title": "Spider-Man",
+      "icon": "🕷️",
+      "summary": "Peter Parker balances high school life with being Spider-Man, facing increasingly dangerous threats that test his sense of responsibility.",
+      "characters": ["Peter Parker", "MJ", "Ned Leeds", "Happy Hogan"],
+      "villain": "Vulture, Mysterio, multiverse variants",
+      "relatedStorylines": ["doctor-strange", "multiverse-saga"],
+      "items": [
+        {"id": 15, "spoilers": "Peter Parker navigates high school while confronting the Vulture, who has been selling alien weapons."},
+        {"id": 20, "spoilers": "Peter travels to Europe and uncovers Mysterio's deception, learning that not all heroes are what they seem."},
+        {"id": 21, "spoilers": "After his identity is revealed, Peter's desperation leads to a multiversal spell that brings villains from other realities."},
+        {"id": 114, "spoilers": "An animated retelling of Peter Parker's early days as Spider-Man in a new corner of the MCU."}
+      ]
+    },
+    {
+      "id": "doctor-strange",
+      "title": "Doctor Strange",
+      "icon": "🔮",
+      "summary": "Stephen Strange transforms from arrogant surgeon to Sorcerer Supreme, protecting reality from mystical threats across dimensions.",
+      "characters": ["Stephen Strange", "Wong", "America Chavez", "Wanda Maximoff"],
+      "villain": "Dormammu, Scarlet Witch",
+      "relatedStorylines": ["wanda", "multiverse-saga", "spider-man"],
+      "items": [
+        {"id": 16, "spoilers": "After a career-ending accident, Strange discovers Kamar-Taj and the mystical arts, ultimately defeating Dormammu."},
+        {"id": 26, "spoilers": "Strange's attempts to protect America Chavez pit him against Wanda, who has been corrupted by the Darkhold."}
+      ]
+    },
+    {
+      "id": "wanda",
+      "title": "Wanda",
+      "icon": "❤️‍🔥",
+      "summary": "Wanda Maximoff's journey from grief-stricken Avenger to the Scarlet Witch, exploring love, loss, and the corrupting influence of power.",
+      "characters": ["Wanda Maximoff", "Vision", "Agatha Harkness", "Billy & Tommy"],
+      "villain": "Agatha Harkness, dark reflections",
+      "relatedStorylines": ["doctor-strange", "young-avengers", "multiverse-saga"],
+      "items": [
+        {"id": 101, "spoilers": "Wanda creates a sitcom reality in Westview, hexing an entire town while grieving Vision. Agatha arrives to uncover her true power."},
+        {"id": 26, "spoilers": "Corrupted by the Darkhold, Wanda pursues the multiverse to find her children, becoming a threat Strange must stop."},
+        {"id": 113, "spoilers": "Agatha assembles a coven and traverses the Witch's Road, encountering echoes of Wanda's legacy and the Darkhold's influence."}
+      ]
+    },
+    {
+      "id": "thor",
+      "title": "Thor",
+      "icon": "⚡",
+      "summary": "The God of Thunder evolves from arrogant prince to worthy hero, facing cosmic threats while grappling with family, loss, and identity.",
+      "characters": ["Thor", "Jane Foster", "Loki", "Valkyrie", "Gorr"],
+      "villain": "Malekith, Hela, Gorr the God Butcher",
+      "relatedStorylines": ["loki", "cosmic", "avengers"],
+      "items": [
+        {"id": 6, "spoilers": "Thor is banished to Earth and must prove himself worthy of Mjolnir while stopping Loki's plot to seize Asgard."},
+        {"id": 8, "spoilers": "Thor faces the Dark Elves and Malekith, who seeks to plunge the universe into eternal darkness with the Aether."},
+        {"id": 27, "spoilers": "Thor encounters Gorr the God Butcher, who wields the Necrosword and seeks to eliminate all gods."}
+      ]
+    },
+    {
+      "id": "captain-america",
+      "title": "Captain America",
+      "icon": "🛡️",
+      "summary": "From WWII super-soldier to modern Avenger, Steve Rogers and his successors carry the mantle of liberty against tyranny.",
+      "characters": ["Steve Rogers", "Sam Wilson", "Bucky Barnes", "Sharon Carter"],
+      "villain": "Red Skull, Hydra, Zemo, Red Hulk",
+      "relatedStorylines": ["avengers", "thunderbolts", "iron-man"],
+      "items": [
+        {"id": 1, "spoilers": "Steve Rogers becomes the first super-soldier and defeats Red Skull, sacrificing himself to save millions."},
+        {"id": 10, "spoilers": "Steve uncovers a Hydra conspiracy within S.H.I.E.L.D. and reunites with a brainwashed Bucky Barnes."},
+        {"id": 18, "spoilers": "The Sokovia Accords divide the Avengers, and Steve clashes with Tony over accountability and trust."},
+        {"id": 102, "spoilers": "Sam Wilson and Bucky Barnes navigate a post-Steve world, confronting the Flag Smashers and a new Captain America."},
+        {"id": 33, "spoilers": "Sam Wilson faces political conspiracies and Red Hulk as he establishes himself as the new Captain America."}
+      ]
+    },
+    {
+      "id": "fantastic-four",
+      "title": "Fantastic Four",
+      "icon": "4",
+      "summary": "Four explorers gain extraordinary abilities after a cosmic radiation exposure, becoming Marvel's first family of superheroes.",
+      "characters": ["Reed Richards", "Sue Storm", "Johnny Storm", "Ben Grimm"],
+      "villain": "Doctor Doom",
+      "relatedStorylines": ["multiverse-saga", "doctor-doom"],
+      "items": [
+        {"id": 35, "spoilers": "In an alternate 1960s-inspired reality, four scientists gain incredible powers and must face a threat that could destroy their world."}
+      ]
+    },
+    {
+      "id": "doctor-doom",
+      "title": "Doctor Doom",
+      "icon": "👑",
+      "summary": "Victor Von Doom rises as one of the most formidable minds and sorcerers in the MCU, driven by a vision of order through absolute control.",
+      "characters": ["Victor Von Doom"],
+      "villain": "Doctor Doom",
+      "relatedStorylines": ["fantastic-four", "multiverse-saga"],
+      "items": [
+        {"id": 35, "spoilers": "Victor Von Doom's origin begins alongside the Fantastic Four, setting the stage for his rise as a major threat."}
+      ]
+    },
+    {
+      "id": "kang",
+      "title": "Kang",
+      "icon": "⏳",
+      "summary": "A council of time-traveling variants threatens the multiverse. Each Kang iteration brings a different vision for controlling all of reality.",
+      "characters": ["Kang the Conqueror", "He Who Remains", "Immortus"],
+      "villain": "Kang the Conqueror",
+      "relatedStorylines": ["loki", "ant-man", "multiverse-saga"],
+      "items": [
+        {"id": 29, "spoilers": "Kang the Conqueror is imprisoned in the Quantum Realm but manipulates events to escape and threaten the multiverse."},
+        {"id": 103, "spoilers": "He Who Remains reveals he has orchestrated the Sacred Timeline to prevent the rise of his dangerous variants."},
+        {"id": 111, "spoilers": "The TVA confronts remnants of Kang's influence as the multiverse threatens to collapse into chaos."}
+      ]
+    },
+    {
+      "id": "thunderbolts",
+      "title": "Thunderbolts",
+      "icon": "⚡",
+      "summary": "A government-sponsored team of reformed villains and anti-heroes takes on missions too morally complex for traditional heroes.",
+      "characters": ["Yelena Belova", "Bucky Barnes", "John Walker", "Ghost", "Taskmaster"],
+      "villain": "Contessa Valentina Allegra de Fontaine",
+      "relatedStorylines": ["captain-america", "street-level"],
+      "items": [
+        {"id": 17, "spoilers": "Yelena Belova operates in the shadows, setting the stage for her recruitment into a government black-ops initiative."},
+        {"id": 34, "spoilers": "Former heroes and villains are brought together for a black-ops mission that may be more than it seems."}
+      ]
+    },
+    {
+      "id": "young-avengers",
+      "title": "Young Avengers",
+      "icon": "🌟",
+      "summary": "A new generation of heroes emerges, inspired by the Avengers and empowered to carry the torch into a new era.",
+      "characters": ["Kamala Khan", "Kate Bishop", "Wiccan", "Speed"],
+      "villain": "Various threats",
+      "relatedStorylines": ["wanda", "captain-america", "cosmic"],
+      "items": [
+        {"id": 107, "spoilers": "Kamala Khan discovers her powers and navigates being a hero and a teenager in Jersey City."},
+        {"id": 113, "spoilers": "Billy Maximoff's journey intertwines with Agatha's coven as the next generation of witches rises."},
+        {"id": 114, "spoilers": "A young Peter Parker learns what it means to be Spider-Man in an evolving world of heroes."}
+      ]
+    },
+    {
+      "id": "cosmic",
+      "title": "Cosmic",
+      "icon": "🌌",
+      "summary": "Beyond Earth's atmosphere, cosmic beings, alien empires, and galactic threats shape the fate of the entire universe.",
+      "characters": ["Carol Danvers", "Peter Quill", "Sersi", "Adam Warlock"],
+      "villain": "Ronan, High Evolutionary, Arishem",
+      "relatedStorylines": ["skrulls", "celestials", "thor"],
+      "items": [
+        {"id": 2, "spoilers": "Carol Danvers discovers her Kree-enhanced powers and uncovers a conspiracy against the Skrull refugees."},
+        {"id": 11, "spoilers": "Peter Quill and a ragtag band of misfits unite to stop Ronan from destroying Xandar with the Power Stone."},
+        {"id": 12, "spoilers": "The Guardians confront Peter's biological father, Ego, who reveals a dark plan to consume the universe."},
+        {"id": 24, "spoilers": "The Eternals learn the truth about their mission and must decide whether to save humanity or fulfill their programming."},
+        {"id": 30, "spoilers": "The Guardians face the High Evolutionary and confront the painful legacy of Rocket's creation."},
+        {"id": 31, "spoilers": "Captain Marvel, Ms. Marvel, and Monica Rambeau team up to face a threat connected to the Kree empire."}
+      ]
+    },
+    {
+      "id": "street-level",
+      "title": "Street-Level Heroes",
+      "icon": "🏙️",
+      "summary": "In the neighborhoods and back alleys, heroes protect ordinary people from threats that never make the news.",
+      "characters": ["Clint Barton", "Maya Lopez", "Matt Murdock", "Kingpin"],
+      "villain": "Kingpin, Tracksuit Mafia",
+      "relatedStorylines": ["thunderbolts", "captain-america"],
+      "items": [
+        {"id": 105, "spoilers": "Clint Barton is dragged back into action when his past as Ronin catches up with him during a holiday visit to New York."},
+        {"id": 112, "spoilers": "Maya Lopez confronts her past and Kingpin's influence over her life while seeking her own path."},
+        {"id": 115, "spoilers": "Matt Murdock returns to defend Hell's Kitchen as Daredevil, facing organized crime in a changed New York."}
+      ]
+    },
+    {
+      "id": "mutants",
+      "title": "Mutants / X-Men",
+      "icon": "🧬",
+      "summary": "Mutants emerge as a new kind of hero, feared and hated for being different. The X-Men fight for a world that fears them.",
+      "characters": ["Wolverine", "Deadpool", "Cassandra Nova"],
+      "villain": "Cassandra Nova",
+      "relatedStorylines": ["multiverse-saga"],
+      "items": [
+        {"id": 32, "spoilers": "Deadpool and Wolverine are forced to team up when a threat to the Time Variance Authority pulls them from their timelines."}
+      ]
+    },
+    {
+      "id": "tva",
+      "title": "TVA",
+      "icon": "🏛️",
+      "summary": "The Time Variance Authority monitors and prunes the Sacred Timeline, but their true purpose and the nature of their authority runs deeper than anyone knows.",
+      "characters": ["Loki", "Mobius M. Mobius", "Ravonna Renslayer", "B-15"],
+      "villain": "He Who Remains, corrupt variants",
+      "relatedStorylines": ["loki", "kang", "multiverse-saga"],
+      "items": [
+        {"id": 103, "spoilers": "The TVA's purpose is called into question as Loki and Sylvie discover the organization's hidden masters."},
+        {"id": 111, "spoilers": "With the TVA in disarray, remaining agents work to preserve the timeline against collapsing multiversal branches."}
+      ]
+    },
+    {
+      "id": "skrulls",
+      "title": "Skrulls",
+      "icon": "👽",
+      "summary": "Shape-shifting Skrulls have been hiding on Earth for decades. Some seek refuge, while others plot infiltration and conquest.",
+      "characters": ["Carol Danvers", "Nick Fury", "Talos", "Gravik"],
+      "villain": "Gravik",
+      "relatedStorylines": ["cosmic", "captain-america"],
+      "items": [
+        {"id": 2, "spoilers": "Carol Danvers discovers that Skrull refugees have been hiding on Earth, seeking a new homeworld."},
+        {"id": 110, "spoilers": "Nick Fury returns to Earth to confront a Skrull conspiracy that threatens global security."}
+      ]
+    },
+    {
+      "id": "celestials",
+      "title": "Celestials",
+      "icon": "🪐",
+      "summary": "Ancient cosmic beings of immense power who seeded life across the universe. Their judgment could mean the end of all humanity.",
+      "characters": ["Sersi", "Ikaris", "Thenal", "Arishem"],
+      "villain": "Deviants, Arishem the Judge",
+      "relatedStorylines": ["cosmic"],
+      "items": [
+        {"id": 24, "spoilers": "The Eternals discover their true purpose was to prepare Earth for a Celestial emergence that would destroy all life."}
+      ]
+    }
+  ]
+}
